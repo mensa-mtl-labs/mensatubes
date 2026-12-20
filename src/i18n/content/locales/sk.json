@@ -1,0 +1,24 @@
+{
+  "categories": {
+    "Conference": "Prednáška",
+    "Psychologie": "Psychológia",
+    "Sciences": "Veda",
+    "Evenement": "Udalosť",
+    "Tech": "Tech",
+    "Logique": "Logika"
+  },
+  "tags": {
+    "artificial-intelligence": "Umelá inteligencia",
+    "algorithmic-bias": "Algoritmické skreslenie",
+    "inclusion": "Inklúzia",
+    "identity": "Identita",
+    "representation": "Reprezentácia",
+    "training-data": "Tréningové dáta",
+    "archives": "Archívy",
+    "memory": "Pamäť",
+    "ethics": "Etika",
+    "minorities": "Menšiny",
+    "lgbtq": "LGBTQ+",
+    "conference": "Konferencia"
+  }
+}

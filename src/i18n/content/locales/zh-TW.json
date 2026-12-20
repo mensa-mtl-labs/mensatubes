@@ -1,0 +1,30 @@
+{
+  "categories": {
+    "Conference": "講座",
+    "Psychologie": "心理學",
+    "Sciences": "科學",
+    "Evenement": "活動",
+    "Tech": "科技",
+    "Logique": "邏輯"
+  },
+  "tags": {
+    "artificial-intelligence": "人工智慧",
+    "algorithmic-bias": "演算法偏見",
+    "inclusion": "共融",
+    "identity": "身分認同",
+    "representation": "再現",
+    "training-data": "訓練資料",
+    "archives": "典藏",
+    "memory": "記憶",
+    "ethics": "倫理",
+    "minorities": "少數群體",
+    "lgbtq": "LGBTQ+",
+    "intelligence-day": "Intelligence Day",
+    "conference": "研討會",
+    "psychology": "心理學",
+    "science": "科學",
+    "event": "活動",
+    "giftedness": "資優",
+    "mensa": "門薩"
+  }
+}

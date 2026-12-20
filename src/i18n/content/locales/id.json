@@ -1,0 +1,23 @@
+{
+  "categories": {
+    "Conference": "Talk",
+    "Psychologie": "Psikologi",
+    "Sciences": "Sains",
+    "Evenement": "Acara",
+    "Tech": "Teknologi",
+    "Logique": "Logika"
+  },
+  "tags": {
+    "artificial-intelligence": "Kecerdasan buatan",
+    "algorithmic-bias": "Bias algoritmik",
+    "inclusion": "Inklusi",
+    "identity": "Identitas",
+    "representation": "Representasi",
+    "training-data": "Data pelatihan",
+    "archives": "Arsip",
+    "memory": "Memori",
+    "ethics": "Etika",
+    "minorities": "Minoritas",
+    "lgbtq": "LGBTQ+"
+  }
+}

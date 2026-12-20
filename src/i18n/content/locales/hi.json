@@ -1,0 +1,23 @@
+{
+  "categories": {
+    "Conference": "वार्ता",
+    "Psychologie": "मनोविज्ञान",
+    "Sciences": "विज्ञान",
+    "Evenement": "कार्यक्रम",
+    "Tech": "टेक",
+    "Logique": "तर्क"
+  },
+  "tags": {
+    "artificial-intelligence": "कृत्रिम बुद्धिमत्ता",
+    "algorithmic-bias": "एल्गोरिथमिक पूर्वाग्रह",
+    "inclusion": "समावेश",
+    "identity": "पहचान",
+    "representation": "प्रतिनिधित्व",
+    "training-data": "प्रशिक्षण डेटा",
+    "archives": "अभिलेखागार",
+    "memory": "स्मृति",
+    "ethics": "नैतिकता",
+    "minorities": "अल्पसंख्यक",
+    "lgbtq": "LGBTQ+"
+  }
+}

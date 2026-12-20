@@ -1,0 +1,28 @@
+{
+  "categories": {
+    "Conference": "Palestra",
+    "Psychologie": "Psicologia",
+    "Sciences": "Ciências",
+    "Evenement": "Evento",
+    "Tech": "Tech",
+    "Logique": "Lógica"
+  },
+  "tags": {
+    "artificial-intelligence": "Inteligência artificial",
+    "algorithmic-bias": "Viés algorítmico",
+    "inclusion": "Inclusão",
+    "identity": "Identidade",
+    "representation": "Representação",
+    "training-data": "Dados de treino",
+    "archives": "Arquivos",
+    "memory": "Memória",
+    "ethics": "Ética",
+    "minorities": "Minorias",
+    "lgbtq": "LGBTQ+",
+    "conference": "Conferência",
+    "psychology": "Psicologia",
+    "science": "Ciência",
+    "event": "Evento",
+    "giftedness": "Superdotação"
+  }
+}

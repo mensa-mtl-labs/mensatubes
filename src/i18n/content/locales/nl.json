@@ -1,0 +1,28 @@
+{
+  "categories": {
+    "Conference": "Lezing",
+    "Psychologie": "Psychologie",
+    "Sciences": "Wetenschap",
+    "Evenement": "Evenement",
+    "Tech": "Tech",
+    "Logique": "Logica"
+  },
+  "tags": {
+    "artificial-intelligence": "Kunstmatige intelligentie",
+    "algorithmic-bias": "Algoritmische bias",
+    "inclusion": "Inclusie",
+    "identity": "Identiteit",
+    "representation": "Representatie",
+    "training-data": "Trainingsdata",
+    "archives": "Archieven",
+    "memory": "Geheugen",
+    "ethics": "Ethiek",
+    "minorities": "Minderheden",
+    "lgbtq": "LHBTI+",
+    "conference": "Conferentie",
+    "psychology": "Psychologie",
+    "science": "Wetenschap",
+    "event": "Evenement",
+    "giftedness": "Hoogbegaafdheid"
+  }
+}

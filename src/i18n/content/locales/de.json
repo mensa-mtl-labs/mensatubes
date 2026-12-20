@@ -1,0 +1,30 @@
+{
+  "categories": {
+    "Conference": "Vortrag",
+    "Psychologie": "Psychologie",
+    "Sciences": "Wissenschaft",
+    "Evenement": "Veranstaltung",
+    "Tech": "Tech",
+    "Logique": "Logik"
+  },
+  "tags": {
+    "artificial-intelligence": "Künstliche Intelligenz",
+    "algorithmic-bias": "Algorithmische Verzerrung",
+    "inclusion": "Inklusion",
+    "identity": "Identität",
+    "representation": "Repräsentation",
+    "training-data": "Trainingsdaten",
+    "archives": "Archive",
+    "memory": "Gedächtnis",
+    "ethics": "Ethik",
+    "minorities": "Minderheiten",
+    "lgbtq": "LGBTQ+",
+    "intelligence-day": "Intelligence Day",
+    "conference": "Konferenz",
+    "psychology": "Psychologie",
+    "science": "Wissenschaft",
+    "event": "Veranstaltung",
+    "giftedness": "Hochbegabung",
+    "mensa": "Mensa"
+  }
+}

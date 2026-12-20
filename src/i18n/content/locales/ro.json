@@ -1,0 +1,24 @@
+{
+  "categories": {
+    "Conference": "Conferință",
+    "Psychologie": "Psihologie",
+    "Sciences": "Știință",
+    "Evenement": "Eveniment",
+    "Tech": "Tech",
+    "Logique": "Logică"
+  },
+  "tags": {
+    "artificial-intelligence": "Inteligență artificială",
+    "algorithmic-bias": "Bias algoritmic",
+    "inclusion": "Incluziune",
+    "identity": "Identitate",
+    "representation": "Reprezentare",
+    "training-data": "Date de antrenament",
+    "archives": "Arhive",
+    "memory": "Memorie",
+    "ethics": "Etică",
+    "minorities": "Minorități",
+    "lgbtq": "LGBTQ+",
+    "conference": "Conferință"
+  }
+}

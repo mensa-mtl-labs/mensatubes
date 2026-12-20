@@ -1,0 +1,28 @@
+{
+  "categories": {
+    "Conference": "Föredrag",
+    "Psychologie": "Psykologi",
+    "Sciences": "Vetenskap",
+    "Evenement": "Evenemang",
+    "Tech": "Tech",
+    "Logique": "Logik"
+  },
+  "tags": {
+    "artificial-intelligence": "Artificiell intelligens",
+    "algorithmic-bias": "Algoritmisk bias",
+    "inclusion": "Inkludering",
+    "identity": "Identitet",
+    "representation": "Representation",
+    "training-data": "Träningsdata",
+    "archives": "Arkiv",
+    "memory": "Minne",
+    "ethics": "Etik",
+    "minorities": "Minoriteter",
+    "lgbtq": "HBTQ+",
+    "conference": "Konferens",
+    "psychology": "Psykologi",
+    "science": "Vetenskap",
+    "event": "Evenemang",
+    "giftedness": "Särbegåvning"
+  }
+}

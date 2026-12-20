@@ -1,0 +1,28 @@
+{
+  "categories": {
+    "Conference": "講演",
+    "Psychologie": "心理学",
+    "Sciences": "科学",
+    "Evenement": "イベント",
+    "Tech": "テック",
+    "Logique": "論理"
+  },
+  "tags": {
+    "artificial-intelligence": "人工知能",
+    "algorithmic-bias": "アルゴリズムのバイアス",
+    "inclusion": "インクルージョン",
+    "identity": "アイデンティティ",
+    "representation": "表象",
+    "training-data": "学習データ",
+    "archives": "アーカイブ",
+    "memory": "記憶",
+    "ethics": "倫理",
+    "minorities": "マイノリティ",
+    "lgbtq": "LGBTQ+",
+    "conference": "会議",
+    "psychology": "心理学",
+    "science": "科学",
+    "event": "イベント",
+    "giftedness": "ギフテッド"
+  }
+}

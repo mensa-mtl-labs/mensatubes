@@ -1,0 +1,28 @@
+{
+  "categories": {
+    "Conference": "Conferenza",
+    "Psychologie": "Psicologia",
+    "Sciences": "Scienze",
+    "Evenement": "Evento",
+    "Tech": "Tech",
+    "Logique": "Logica"
+  },
+  "tags": {
+    "artificial-intelligence": "Intelligenza artificiale",
+    "algorithmic-bias": "Bias algoritmico",
+    "inclusion": "Inclusione",
+    "identity": "Identità",
+    "representation": "Rappresentazione",
+    "training-data": "Dati di addestramento",
+    "archives": "Archivi",
+    "memory": "Memoria",
+    "ethics": "Etica",
+    "minorities": "Minoranze",
+    "lgbtq": "LGBTQ+",
+    "conference": "Conferenza",
+    "psychology": "Psicologia",
+    "science": "Scienza",
+    "event": "Evento",
+    "giftedness": "Plusdotazione"
+  }
+}

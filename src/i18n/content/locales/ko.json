@@ -1,0 +1,28 @@
+{
+  "categories": {
+    "Conference": "강연",
+    "Psychologie": "심리학",
+    "Sciences": "과학",
+    "Evenement": "행사",
+    "Tech": "테크",
+    "Logique": "논리"
+  },
+  "tags": {
+    "artificial-intelligence": "인공지능",
+    "algorithmic-bias": "알고리즘 편향",
+    "inclusion": "포용",
+    "identity": "정체성",
+    "representation": "재현",
+    "training-data": "학습 데이터",
+    "archives": "아카이브",
+    "memory": "기억",
+    "ethics": "윤리",
+    "minorities": "소수자",
+    "lgbtq": "LGBTQ+",
+    "conference": "컨퍼런스",
+    "psychology": "심리학",
+    "science": "과학",
+    "event": "행사",
+    "giftedness": "영재성"
+  }
+}
