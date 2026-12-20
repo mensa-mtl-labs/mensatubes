@@ -1,0 +1,45 @@
+node_modules
+.DS_Store
+dist
+dist-ssr
+*.local
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+.npmrc
+*.pem
+*.key
+*.p12
+*.pfx
+*.log
+
+# Local workspace and assistant sessions
+/.cta.json
+/.vscode/
+/AGENTS.md
+/grok
+/session.txt
+
+# Browser profiles, cookies and network captures
+.auth/
+storageState.json
+storage-state.json
+storage_state.json
+cookies.txt
+cookies.json
+*.har
+
+# Local build caches
+.nitro
+.tanstack
+.wrangler
+.output
+.vinxi
+__unconfig*
+todos.json
+# Only the static Pages build helper is required by CI.
+/scripts/*
+!/scripts/prepare-static-deploy.mjs
+**/__pycache__
