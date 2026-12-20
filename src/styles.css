@@ -1,0 +1,524 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+html:has(dialog:modal) {
+  overflow: hidden;
+}
+
+/*
+ * Design tokens — change look here, not in every component.
+ *
+ * Brand: primary accent (logo, CTAs, badges)
+ * Surfaces: neutral catalog surfaces (override under .dark)
+ */
+:root {
+  --brand: #faaa00;
+  --brand-foreground: #000000;
+  --brand-soft: rgba(250, 170, 0, 0.25);
+  --brand-ring: rgba(250, 170, 0, 0.55);
+
+  --surface: #f6f8fb;
+  --surface-subtle: #f0f3f8;
+  --surface-muted: #e8edf4;
+  --surface-hover: #dce4ef;
+  --foreground: #18263a;
+  --map-ocean: #e4edf6;
+  --map-land: #b7c8da;
+}
+
+.dark {
+  --surface: #192437;
+  --surface-subtle: #233149;
+  --surface-muted: #2e405b;
+  --surface-hover: #405573;
+  --foreground: #f6f8fc;
+  --map-ocean: #202f47;
+  --map-land: #4a607d;
+}
+
+@theme {
+  --color-neutral-950: #131e30;
+  --color-neutral-900: #1d2b42;
+  --color-neutral-800: #2c3b53;
+  --color-neutral-700: #3a4b64;
+  --color-neutral-600: #51627a;
+  --color-neutral-500: #697d97;
+  --color-neutral-400: #aabbd1;
+  --color-neutral-300: #c9d5e5;
+  --color-neutral-200: #dde5ef;
+  --color-neutral-100: #edf2f8;
+  --color-neutral-50: #f7f9fd;
+
+  --font-sans:
+    ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
+    Arial, "Noto Sans", "Noto Sans SC", "Noto Sans TC", "Noto Sans JP",
+    "Noto Sans KR", "PingFang TC", "PingFang SC", "Hiragino Sans",
+    "Microsoft YaHei", "Microsoft JhengHei", "Malgun Gothic", sans-serif,
+    "Apple Color Emoji", "Segoe UI Emoji";
+
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-ring: var(--brand-ring);
+
+  --color-surface: var(--surface);
+  --color-surface-subtle: var(--surface-subtle);
+  --color-surface-muted: var(--surface-muted);
+  --color-surface-hover: var(--surface-hover);
+  --color-foreground: var(--foreground);
+}
+
+@layer base {
+  body {
+    background-color: var(--surface);
+    color: var(--foreground);
+  }
+}
+
+/*
+ * Shared UI patterns — reuse these instead of long className strings.
+ * Naming: ui-* (buttons, nav, chips, layout).
+ */
+@layer components {
+  /* —— Focus / interactive chrome —— */
+  .ui-focus {
+    @apply focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-ring;
+  }
+
+  .ui-icon-btn {
+    @apply rounded-full p-2 text-neutral-700 transition hover:bg-surface-muted focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-ring dark:text-neutral-200 dark:hover:bg-surface-hover;
+  }
+
+  .ui-icon-btn-lg {
+    @apply flex h-10 w-10 items-center justify-center rounded-full text-neutral-700 transition hover:bg-surface-muted focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-ring dark:text-neutral-200 dark:hover:bg-surface-hover;
+  }
+
+  /* —— Buttons —— */
+  .ui-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-neutral-900 bg-neutral-900 px-4 py-2 text-sm font-medium text-white transition hover:bg-neutral-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-ring dark:border-white dark:bg-white dark:text-neutral-900;
+  }
+
+  .ui-btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-neutral-200 bg-white px-4 py-2 text-sm font-medium text-neutral-800 no-underline transition hover:bg-surface-muted focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-ring dark:border-neutral-600 dark:bg-neutral-900 dark:text-neutral-100 dark:hover:bg-surface-hover;
+  }
+
+  .ui-btn-ghost {
+    @apply inline-flex h-9 shrink-0 items-center justify-center gap-2 rounded-full border border-neutral-200 bg-white px-3.5 text-sm font-medium leading-none text-neutral-800 transition hover:bg-surface-muted focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-ring dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-100 dark:hover:bg-surface-hover;
+  }
+
+  .ui-btn-ghost-active {
+    @apply inline-flex h-9 shrink-0 items-center justify-center gap-2 rounded-full border border-neutral-900 bg-surface-muted px-3.5 text-sm font-medium leading-none text-neutral-900 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-ring dark:border-neutral-400 dark:bg-surface-hover dark:text-white;
+  }
+
+  .ui-btn-brand {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-brand px-4 py-2 text-sm font-semibold text-brand-foreground no-underline transition focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-ring;
+  }
+
+  /* —— Chips (category filters) —— */
+  .ui-chip-active, .ui-chip-inactive {
+    @apply relative inline-flex h-10 shrink-0 items-center whitespace-nowrap text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand;
+  }
+
+  .ui-chip-active {
+    @apply font-semibold text-foreground;
+  }
+
+  .ui-chip-active::after {
+    content: "";
+    @apply absolute inset-x-0 bottom-0 h-[3px] rounded-full bg-brand;
+  }
+
+  .ui-chip-inactive {
+    @apply text-neutral-600 hover:text-black dark:text-neutral-400 dark:hover:text-white;
+  }
+
+  /* —— Sidebar / nav links —— */
+  .ui-nav-item {
+    @apply flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium no-underline transition;
+  }
+
+  .ui-nav-item-active {
+    @apply bg-brand/10 font-semibold text-neutral-900 dark:text-white;
+    box-shadow: inset 3px 0 var(--brand);
+  }
+
+  .ui-nav-item-inactive {
+    @apply text-neutral-800 hover:bg-surface-muted dark:text-neutral-100 dark:hover:bg-surface-hover;
+  }
+
+  /* —— Badges —— */
+  .ui-badge-brand {
+    @apply inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-brand px-1 text-xs font-bold leading-none text-brand-foreground;
+  }
+
+  .ui-badge-count {
+    @apply ml-auto flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full bg-surface-muted px-1.5 text-[11px] font-semibold tabular-nums text-neutral-600 dark:text-neutral-200;
+  }
+
+  /* —— Menus / panels —— */
+  .ui-menu {
+    @apply absolute right-0 z-50 mt-2 overflow-hidden rounded-xl border border-neutral-200 bg-white shadow-xl dark:border-neutral-700 dark:bg-neutral-900;
+  }
+
+  .ui-menu-item {
+    @apply flex w-full items-center gap-3 px-4 py-2.5 text-left text-sm text-neutral-800 hover:bg-surface-muted dark:text-neutral-100 dark:hover:bg-surface-hover;
+  }
+
+  .ui-panel {
+    @apply rounded-xl border border-neutral-200 bg-white dark:border-neutral-800 dark:bg-neutral-900;
+  }
+
+  /* —— Layout —— */
+  @media (width < 64rem) {
+    .ui-shell { padding-bottom: calc(4.25rem + env(safe-area-inset-bottom)); }
+    html { scroll-padding-bottom: calc(4.5rem + env(safe-area-inset-bottom)); }
+  }
+
+  .ui-mobile-nav {
+    @apply fixed inset-x-0 bottom-0 z-30 grid grid-cols-4 border-t border-neutral-200 bg-white/95 backdrop-blur-lg dark:border-neutral-700 dark:bg-neutral-950/95;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .ui-mobile-nav > * {
+    @apply flex min-h-16 flex-col items-center justify-center gap-1 px-1 text-center text-[11px] font-medium text-neutral-600 no-underline dark:text-neutral-400;
+  }
+
+  .ui-mobile-nav svg { @apply size-6; }
+  .ui-mobile-nav [aria-current] { @apply font-bold text-neutral-900 dark:text-brand; }
+  .ui-mobile-nav [aria-current] svg { @apply rounded-lg bg-brand/20 stroke-2; }
+
+  .world-layout {
+    @apply grid gap-4;
+  }
+
+  .world-atlas {
+    @apply flex min-w-0 flex-col justify-between overflow-hidden rounded-2xl border border-neutral-200 text-neutral-700 dark:border-neutral-700 dark:text-neutral-300;
+    background: var(--map-ocean);
+  }
+
+  .world-tab {
+    @apply rounded-lg px-1.5 py-2 text-xs font-medium hover:bg-surface aria-pressed:bg-brand aria-pressed:text-black sm:px-3 sm:text-sm;
+  }
+
+  .world-map {
+    @apply block w-full;
+    aspect-ratio: 1.85;
+    stroke: var(--map-ocean);
+    stroke-width: .8;
+    stroke-linejoin: round;
+  }
+
+  .world-lines { fill: none; stroke: var(--map-land); opacity: .35; }
+  .world-land { fill: var(--map-land); }
+  .world-available, .world-selected { cursor: pointer; fill: var(--brand); }
+  .world-available:hover, .world-selected { fill: #ffda7c; stroke: #814900; stroke-width: 1.25; }
+
+  .world-directory {
+    @apply min-w-0 overflow-y-auto rounded-2xl border border-neutral-200 bg-white p-3 dark:border-neutral-700 dark:bg-neutral-900;
+    scrollbar-width: thin;
+    max-height: 26rem;
+  }
+
+  .world-item {
+    @apply flex min-h-11 w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm font-medium no-underline hover:bg-surface-muted focus-visible:outline-brand;
+  }
+
+  @container (min-width: 48rem) {
+    .world-layout { grid-template-columns: minmax(0, 1fr) clamp(17rem, 29%, 22rem); }
+    .world-directory { max-height: none; contain: size; }
+  }
+
+  .ui-page {
+    @apply min-h-screen bg-surface;
+  }
+
+  .ui-toolbar {
+    @apply sticky top-14 z-20 border-b border-neutral-200/80 bg-surface/95 backdrop-blur-md dark:border-neutral-800;
+  }
+
+  .ui-container {
+    @apply mx-auto max-w-[1800px] px-4 sm:px-6;
+    container-type: inline-size;
+  }
+
+  .ui-scrollbar-hide {
+    @apply [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden;
+  }
+
+  .ui-heading {
+    @apply m-0 text-2xl font-semibold tracking-tight text-neutral-900 dark:text-white sm:text-3xl;
+  }
+
+  .ui-muted {
+    @apply text-sm text-neutral-600 dark:text-neutral-400;
+  }
+
+  .ui-section-label {
+    @apply px-3 py-2 text-xs font-semibold uppercase tracking-wide text-neutral-500;
+  }
+
+  .ui-divider {
+    @apply my-3 border-t border-neutral-200 dark:border-neutral-800;
+  }
+
+  /* —— Form / controls —— */
+  .ui-select {
+    @apply h-9 rounded-full border border-neutral-200 bg-white px-3 text-sm font-medium leading-none text-neutral-900 outline-none focus:ring-2 focus:ring-brand/45 dark:border-neutral-600 dark:bg-neutral-900 dark:text-white;
+  }
+
+  .ui-segmented {
+    @apply inline-flex h-9 shrink-0 items-center gap-0.5 rounded-full border border-neutral-200 p-0.5 dark:border-neutral-700;
+  }
+
+  .ui-segmented-btn {
+    @apply inline-flex h-full items-center justify-center rounded-full px-2.5 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-ring;
+  }
+
+  .ui-segmented-btn-active {
+    @apply bg-neutral-900 text-white dark:bg-white dark:text-neutral-900;
+  }
+
+  .ui-segmented-btn-inactive {
+    @apply text-neutral-600 hover:bg-surface-muted dark:text-neutral-300;
+  }
+
+  .ui-avatar-brand {
+    @apply flex shrink-0 items-center justify-center rounded-full bg-brand font-bold text-brand-foreground;
+  }
+
+  /* —— Brand logo (header / sidebar) —— */
+  .ui-logo {
+    @apply flex items-center gap-1.5 no-underline;
+  }
+
+  .ui-logo-icon {
+    @apply h-8 w-8 flex-shrink-0 text-brand;
+  }
+
+  .ui-logo-text {
+    @apply text-xl font-semibold tracking-tight text-neutral-900 dark:text-white;
+  }
+
+  /* —— App chrome —— */
+  .ui-header {
+    @apply sticky top-0 z-40 border-b border-neutral-200/70 bg-white/95 backdrop-blur-md dark:border-neutral-800/80 dark:bg-neutral-950/80;
+  }
+
+  .ui-sidebar {
+    @apply fixed left-0 top-0 z-50 flex h-full w-64 flex-col border-r border-neutral-200 bg-white transition-transform duration-200 dark:border-neutral-800 dark:bg-neutral-950 lg:top-14 lg:z-20 lg:h-[calc(100%-3.5rem)];
+  }
+
+  .ui-sidebar-overlay {
+    @apply fixed inset-0 z-40 bg-black/40 transition-opacity lg:hidden;
+  }
+
+  .ui-sidebar-mobile-bar {
+    @apply flex h-14 flex-shrink-0 items-center gap-1 border-b border-neutral-200 px-2 dark:border-neutral-800 lg:hidden;
+  }
+
+  /* —— Detail pages (video / channel) —— */
+  .ui-container-md {
+    container-type: inline-size;
+    @apply mx-auto max-w-[1100px] px-4 py-6 pb-12;
+  }
+
+  /* Measure the actual available width, including changes to the sidebar. */
+  .ui-video-grid, .ui-video-track {
+    --columns: 1;
+    --gap: 1rem;
+    display: grid;
+    column-gap: var(--gap);
+    row-gap: 1.75rem;
+  }
+
+  @container (min-width: 31rem) {
+    .ui-video-grid, .ui-video-track { --columns: 2; }
+  }
+  @container (min-width: 44rem) {
+    .ui-video-grid, .ui-video-track { --columns: 3; }
+  }
+  @container (min-width: 62rem) {
+    .ui-video-grid, .ui-video-track { --columns: 4; }
+  }
+  @container (min-width: 80rem) {
+    .ui-video-grid, .ui-video-track { --columns: 5; }
+  }
+  @container (min-width: 98rem) {
+    .ui-video-grid, .ui-video-track { --columns: 6; }
+  }
+
+  .ui-video-grid {
+    grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  }
+
+  .ui-video-track {
+    grid-auto-flow: column;
+    grid-auto-columns: calc((100% + var(--gap)) / var(--columns) - var(--gap));
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+  }
+
+  .ui-video-track > * { scroll-snap-align: start; }
+
+  .ui-video-card:focus-visible .ui-thumb { outline: 2px solid var(--brand); outline-offset: -2px; }
+
+  .ui-row-step {
+    @apply grid size-9 place-items-center rounded-lg border border-neutral-300 transition-colors enabled:hover:bg-surface-muted disabled:opacity-35 dark:border-neutral-700;
+  }
+
+  .ui-video-card {
+    @apply flex min-w-0 flex-col gap-2.5 rounded-xl no-underline;
+    scroll-margin-top: 9rem;
+  }
+
+  .ui-row-step:focus-visible, .ui-video-card:focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: -2px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .ui-video-track { scroll-behavior: smooth; }
+    .ui-video-card:hover .ui-thumb-img { transform: scale(1.035); }
+  }
+
+  /* —— Video thumbnails (card + list) —— */
+  .ui-thumb {
+    @apply relative aspect-video w-full overflow-hidden rounded-2xl bg-surface-muted;
+  }
+
+  .ui-card-play {
+    @apply pointer-events-none absolute top-1/2 left-1/2 grid size-11 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-brand text-brand-foreground opacity-0 shadow-md motion-safe:transition-opacity;
+  }
+
+  .group:focus-visible .ui-card-play { opacity: 1; }
+
+  @media (hover: hover) {
+    .group:hover .ui-card-play { opacity: 1; }
+    .group:hover .ui-thumb-img { filter: brightness(.83); }
+  }
+
+  .ui-thumb-img {
+    @apply h-full w-full object-cover motion-safe:transition duration-200;
+  }
+
+  .ui-thumb-fallback {
+    @apply flex h-full w-full items-center justify-center bg-surface-muted text-neutral-400 dark:text-neutral-600;
+  }
+
+  .ui-thumb-badges {
+    @apply absolute left-1.5 top-1.5 flex flex-wrap gap-1;
+  }
+
+  .ui-badge-overlay {
+    @apply rounded bg-black/75 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-white;
+  }
+
+  .ui-badge-language {
+    @apply absolute bottom-2 left-2 rounded-md bg-slate-950/85 px-1.5 py-1 text-[11px] leading-none font-semibold tracking-wide text-white;
+  }
+
+  .ui-badge-duration {
+    @apply absolute bottom-2 right-2 rounded bg-black/85 px-1.5 py-1 text-[11px] tabular-nums font-semibold leading-none text-white;
+  }
+
+  /* —— Video typography —— */
+  .ui-video-title {
+    @apply line-clamp-2 font-medium text-neutral-900 group-hover:text-neutral-700 dark:text-neutral-50 dark:group-hover:text-neutral-200;
+  }
+
+  .ui-video-meta {
+    @apply text-[13px] text-neutral-600 dark:text-neutral-400;
+  }
+
+  .ui-video-channel {
+    @apply text-[13px] font-medium text-neutral-600 dark:text-neutral-300;
+  }
+
+  /* —— Search bar —— */
+  .ui-search {
+    @apply flex w-full items-center overflow-hidden rounded-xl border border-transparent bg-surface-subtle focus-within:bg-surface dark:border-neutral-800;
+  }
+
+  .ui-search-input {
+    @apply w-full border-0 bg-transparent px-4 py-2 text-sm text-neutral-900 outline-none placeholder:text-neutral-400 dark:text-white dark:placeholder:text-neutral-500;
+  }
+
+  .ui-search-btn {
+    @apply flex h-10 items-center justify-center px-4 text-neutral-600 transition hover:bg-surface-muted focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-ring dark:border-neutral-700 dark:text-neutral-300;
+  }
+
+  /* —— Selectable options (filters, language grid) —— */
+  .ui-option {
+    @apply block w-full rounded-lg px-2 py-2 text-left text-sm transition;
+  }
+
+  .ui-option-active {
+    @apply bg-surface-muted font-medium text-neutral-900 dark:bg-surface-hover dark:text-white;
+  }
+
+  .ui-option-inactive {
+    @apply text-neutral-700 hover:bg-surface-muted dark:text-neutral-200 dark:hover:bg-surface-hover;
+  }
+
+  /* —— Text links —— */
+  .ui-link {
+    @apply text-neutral-700 no-underline hover:underline dark:text-neutral-300;
+  }
+
+  .ui-link-strong {
+    @apply inline-flex items-center gap-2 font-medium text-neutral-800 no-underline hover:underline dark:text-neutral-200;
+  }
+
+  .ui-link-see-more {
+    @apply inline-flex items-center gap-0.5 text-sm font-medium text-neutral-600 no-underline hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white;
+  }
+
+  /* —— Language trigger (header) —— */
+  .ui-lang-btn {
+    @apply flex h-9 items-center gap-1 rounded-full border border-neutral-200 px-2.5 text-xs font-semibold text-neutral-700 hover:bg-surface-muted focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-ring dark:border-neutral-700 dark:text-neutral-200;
+  }
+
+  .ui-lang-cell {
+    @apply flex min-h-10 flex-col items-start justify-center rounded-lg px-2.5 py-1.5 text-left transition;
+  }
+
+  .ui-video-crumbs ol {
+    @apply mb-5 flex-nowrap text-xs;
+  }
+
+  .ui-video-crumbs li:not(:last-child) { flex-shrink: 0; }
+  .ui-video-crumbs li:last-child { min-width: 0; }
+  .ui-video-crumbs [aria-current] { @apply truncate text-neutral-500 dark:text-neutral-400; }
+
+  .ui-video-feature {
+    @apply grid items-center gap-5;
+  }
+
+  @container (min-width: 50rem) {
+    .ui-video-feature {
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: clamp(1.75rem, 3cqw, 3rem);
+    }
+
+    .ui-video-feature h1 {
+      font-size: clamp(1.5rem, 2.8cqw, 2.25rem);
+      letter-spacing: -0.035em;
+    }
+  }
+
+  /* External video preview */
+  .ui-player {
+    @apply relative block aspect-video w-full overflow-hidden rounded-2xl bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand;
+  }
+
+  .ui-play-action {
+    @apply absolute top-1/2 left-1/2 grid size-14 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-black/75 text-white ring-1 ring-white/50 backdrop-blur-sm transition-colors group-hover:bg-brand group-hover:text-black group-focus-visible:bg-brand group-focus-visible:text-black;
+  }
+
+  /* —— Section row title —— */
+  .ui-row-title {
+    @apply m-0 font-semibold text-neutral-900 dark:text-white;
+  }
+}

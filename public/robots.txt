@@ -1,0 +1,137 @@
+# MensaTubes robots.txt
+#
+# Pre-launch: block all crawlers (search + AI).
+# When opening to Google: set allowIndexing=true in src/config/site.ts,
+# change the "Search engines" section to Allow, but KEEP the AI section as Disallow.
+#
+# Note: robots.txt is advisory. Scrapers that ignore it are not stopped by this file alone.
+
+# ——— Everything (pre-launch) ———
+User-agent: *
+Disallow: /
+
+# ——— Search engines (pre-launch: blocked; relax later if needed) ———
+User-agent: Googlebot
+Disallow: /
+
+User-agent: Googlebot-Image
+Disallow: /
+
+User-agent: Googlebot-News
+Disallow: /
+
+User-agent: Bingbot
+Disallow: /
+
+User-agent: DuckDuckBot
+Disallow: /
+
+User-agent: Slurp
+Disallow: /
+
+User-agent: Yandex
+Disallow: /
+
+# ——— AI / LLM training & answer engines (keep blocked even after SEO launch) ———
+# OpenAI
+User-agent: GPTBot
+Disallow: /
+
+User-agent: ChatGPT-User
+Disallow: /
+
+User-agent: OAI-SearchBot
+Disallow: /
+
+# Anthropic
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: anthropic-ai
+Disallow: /
+
+User-agent: Claude-Web
+Disallow: /
+
+# Google AI training (separate from Googlebot)
+User-agent: Google-Extended
+Disallow: /
+
+User-agent: Google-CloudVertexBot
+Disallow: /
+
+# Apple
+User-agent: Applebot-Extended
+Disallow: /
+
+# Meta
+User-agent: FacebookBot
+Disallow: /
+
+User-agent: Meta-ExternalAgent
+Disallow: /
+
+User-agent: Meta-ExternalFetcher
+Disallow: /
+
+# Common Crawl (source for many models)
+User-agent: CCBot
+Disallow: /
+
+# ByteDance / TikTok
+User-agent: Bytespider
+Disallow: /
+
+# Amazon
+User-agent: Amazonbot
+Disallow: /
+
+# Perplexity
+User-agent: PerplexityBot
+Disallow: /
+
+User-agent: Perplexity-User
+Disallow: /
+
+# Others frequently used for AI / large-scale scrapes
+User-agent: cohere-ai
+Disallow: /
+
+User-agent: Diffbot
+Disallow: /
+
+User-agent: AI2Bot
+Disallow: /
+
+User-agent: ImagesiftBot
+Disallow: /
+
+User-agent: omgili
+Disallow: /
+
+User-agent: omgilibot
+Disallow: /
+
+User-agent: YouBot
+Disallow: /
+
+User-agent: Timpibot
+Disallow: /
+
+User-agent: Webzio-Extended
+Disallow: /
+
+User-agent: PetalBot
+Disallow: /
+
+User-agent: DuckAssistBot
+Disallow: /
+
+User-agent: ICC-Crawler
+Disallow: /
+
+User-agent: Scrapy
+Disallow: /
+
+# No sitemap while closed to indexing.
+# Sitemap: https://example.com/mensatubes/sitemap.xml
